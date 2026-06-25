@@ -1,9 +1,9 @@
 ---
-name: magento-commerce-rest
-description: Diagnose Adobe Commerce/Magento 2.4.x REST data for products, salable inventory by website stock, orders, customers, coupons, and carts. Use when Codex needs to answer operational Magento questions such as why a SKU cannot be purchased, what inventory exists per website, whether orders were exported, whether a customer is active or has orders, whether a coupon is active, or which carts/orders match date/status filters, using OAuth 1.0a integration credentials from environment variables.
+name: commerce-api-diagnostics-skill
+description: Diagnose commerce REST data for products, salable inventory by website stock, orders, customers, coupons, and carts. Use when Codex needs to answer operational commerce questions such as why a SKU cannot be purchased, what inventory exists per website, whether orders were exported, whether a customer is active or has orders, whether a coupon is active, or which carts/orders match date/status filters, using OAuth 1.0a integration credentials from environment variables.
 ---
 
-# Magento Commerce REST
+# Commerce API Diagnostics
 
 ## Core Rules
 

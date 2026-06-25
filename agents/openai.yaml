@@ -1,4 +1,4 @@
 interface:
-  display_name: "Magento Commerce REST"
-  short_description: "Diagnose Magento products, orders, customers"
-  default_prompt: "Use $magento-commerce-rest to diagnose a Magento product, order, customer, coupon, or inventory question."
+  display_name: "Commerce API Diagnostics"
+  short_description: "Diagnose commerce products, orders, customers"
+  default_prompt: "Use this skill to diagnose a commerce product, order, customer, coupon, or inventory question."
