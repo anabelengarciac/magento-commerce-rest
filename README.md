@@ -1,55 +1,81 @@
----
-name: magento-commerce-rest
-description: Diagnose Adobe Commerce/Magento 2.4.x REST data for products, salable inventory by website stock, orders, customers, coupons, and carts. Use when Codex needs to answer operational Magento questions such as why a SKU cannot be purchased, what inventory exists per website, whether orders were exported, whether a customer is active or has orders, whether a coupon is active, or which carts/orders match date/status filters, using OAuth 1.0a integration credentials from environment variables.
----
+# Magento Commerce REST Diagnostics Skill
 
-# Magento Commerce REST
+![Status](https://img.shields.io/badge/status-showcase_ready-2ea44f)
+![Domain](https://img.shields.io/badge/domain-commerce_operations-0969da)
+![Stack](https://img.shields.io/badge/stack-python_%7C_magento_rest_%7C_oauth1-6f42c1)
 
-## Core Rules
+A read-only operational diagnostics toolkit for Adobe Commerce / Magento REST APIs. It is built for support, operations, and analytics teams that need fast evidence around products, inventory, orders, customers, coupons, carts, and export status.
 
-- Treat all operations as read-only unless the user explicitly asks for a write.
-- Load credentials from `~/.config/magento/.env` by default, or from `MAGENTO_ENV_FILE` when set.
-- Never print OAuth secrets or full Authorization headers.
-- Use PaaS/on-prem REST paths: `<base>/rest/<store_code>/V1/...`. Do not use SaaS IMS/Bearer-token patterns for this environment.
-- Prefer live schema discovery when custom integration fields matter, especially ERP/Fulfillment Provider export fields.
-- Resolve salable inventory per website. Do not assume a single global stock ID.
+## Why It Matters
 
-## Quick Start
+Commerce incidents often start with a simple question: "Why can this SKU not be purchased?" or "Was this order exported?" Answering safely requires joining operational context across store views, stock scopes, order attributes, and integration fields. This skill packages those investigations into repeatable commands.
 
-Use `scripts/magento_diag.py` for common diagnostics:
+| Business value | Technical value |
+| --- | --- |
+| Faster incident triage for commerce operations | Read-only Magento REST clients and diagnostic commands |
+| Clear evidence for support and fulfillment teams | Endpoint-level outputs with scoped filters |
+| Lower risk of accidental writes | Default read-only posture and explicit command boundaries |
+| Better handling of custom integrations | Extension attribute discovery and export-field playbooks |
+
+## What It Can Do
+
+- Test API access and environment configuration.
+- Diagnose SKU status, salable inventory, and stock by website.
+- Investigate order export status across ERP and fulfillment systems.
+- Find recent orders, abandoned carts, refunds, discounts, and invoiced-not-shipped cases.
+- Check customer status and coupon validity.
+- Run raw read-only REST calls for advanced troubleshooting.
+
+## Diagnostic Flow
+
+```mermaid
+flowchart LR
+    A["Operational question"] --> B["Identify entity and scope"]
+    B --> C["Verify API access"]
+    C --> D["Query narrow REST endpoint"]
+    D --> E["Inspect custom fields"]
+    E --> F["Return evidence and caveats"]
+```
+
+## Repository Structure
+
+```text
+.
+|-- SKILL.md
+|-- agents/openai.yaml
+|-- references/
+|   |-- custom-fields.md
+|   |-- environment.md
+|   `-- query-playbooks.md
+`-- scripts/
+    |-- magento_call.py
+    |-- magento_client.py
+    `-- magento_diag.py
+```
+
+## Example Commands
 
 ```bash
 python3 scripts/magento_diag.py access-test
-python3 scripts/magento_diag.py discover-stocks
 python3 scripts/magento_diag.py product-status --sku 12345
 python3 scripts/magento_diag.py inventory --sku 12345
-python3 scripts/magento_diag.py orders-not-exported-erp --status complete
-python3 scripts/magento_diag.py latest-exported --system fulfillment_provider
 python3 scripts/magento_diag.py order-export-status --increment-id 100012345 --system erp
-python3 scripts/magento_diag.py orders-created --window today
-python3 scripts/magento_diag.py customer-status --email customer@example.com
-python3 scripts/magento_diag.py coupon-status --code WELCOME10
-python3 scripts/magento_diag.py order-refund-discount --increment-id 100012345
 python3 scripts/magento_diag.py abandoned-carts --hours 24
-python3 scripts/magento_diag.py invoiced-not-shipped
-```
-
-Use `scripts/magento_call.py` for raw read-only requests:
-
-```bash
 python3 scripts/magento_call.py GET /V1/store/websites
 ```
 
-## Workflow
+## Design Principles
 
-1. Parse the user question into entity, identifier, scope, and timeframe.
-2. Load env and run `access-test` if the session has not already verified connectivity.
-3. For SKU inventory or purchasability questions, run `discover-stocks` and query every relevant website stock unless the user names a website.
-4. Query the narrowest endpoint with `searchCriteria`, `fields`, pagination, and date bounds. Use `is_exported_to_sap` for ERP and `exported_to` for fulfillment systems such as Fulfillment Provider, Warehouse Provider, direct mail, and Support System.
-5. Report evidence with endpoint-level caveats. If a required ERP/Fulfillment Provider/customer-lock field is not exposed by REST, say that clearly and recommend schema or custom endpoint discovery.
+- Treat production commerce data as operationally sensitive.
+- Keep diagnostics read-only unless a user explicitly asks otherwise.
+- Resolve inventory by website stock, not by a single global assumption.
+- Use the narrowest endpoint and fields needed for the question.
+- Report what the API proves and what requires logs or custom endpoints.
 
-## References
+## Skills Demonstrated
 
-- Read `references/environment.md` before changing env expectations.
-- Read `references/query-playbooks.md` when mapping natural-language questions to endpoints.
-- Read `references/custom-fields.md` before answering ERP/Fulfillment Provider export questions; update it after discovering real extension/custom attributes.
+`Magento REST`  -  `OAuth 1.0a`  -  `commerce operations`  -  `incident diagnostics`  -  `Python CLI design`  -  `API troubleshooting`  -  `read-only production support`
+
+## Security
+
+This is a sanitized showcase repository. It contains no base URLs, OAuth credentials, customer data, order data, or proprietary integration values.
