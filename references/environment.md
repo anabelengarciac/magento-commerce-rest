@@ -15,7 +15,7 @@ Required variables:
 Optional variables:
 
 - `MAGENTO_WEBSITE_CODE`: Preferred website code for scoped checks. `MAGENTO_DEFAULT_WEBSITE_CODE` is accepted as an alias.
-- `MAGENTO_STORE_CODE`: Store code used in REST URLs. In the Laphroaig stage environment, `all`, `laphroaig_row`, `laphroaig_gb`, and `laphroaig_de` work; `default` and `admin` return HTTP 400 for REST. Use `all` for cross-site diagnostics unless a specific website/store is requested.
+- `MAGENTO_STORE_CODE`: Store code used in REST URLs. In the example stage environment, `all`, `example_row`, `example_gb`, and `example_de` work; `default` and `admin` return HTTP 400 for REST. Use `all` for cross-site diagnostics unless a specific website/store is requested.
 - `MAGENTO_TIMEZONE`: Timezone for today/yesterday windows, for example `Europe/Madrid`.
 - `MAGENTO_STOCK_ID`: Legacy fallback only. Prefer website stock autodiscovery.
 - `MAGENTO_CA_BUNDLE`: Path to a PEM CA bundle when staging uses a private CA.
