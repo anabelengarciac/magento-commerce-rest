@@ -61,6 +61,8 @@ def discover_stocks(client: MagentoClient, website_code: str | None = None) -> l
         if not websites:
             raise MagentoError(f"Website code not found: {website_code}")
     else:
+        # Business rule: storefront availability should be checked against customer-facing
+        # websites only; the admin scope can create false positives in stock diagnostics.
         websites = [site for site in websites if site.get("code") != "admin"]
 
     results: list[dict[str, Any]] = []
@@ -224,6 +226,8 @@ def order_export_status(client: MagentoClient, increment_id: str, system: str) -
 
     normalized = system.lower()
     if normalized == "erp":
+        # Business rule: ERP export status uses a dedicated flag in this commerce model,
+        # so it is checked separately from generic fulfillment/export destinations.
         erp = sap_export_status(client, increment_id=increment_id)
         return {
             "found": True,

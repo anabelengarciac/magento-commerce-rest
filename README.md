@@ -1,14 +1,16 @@
-# Commerce API Diagnostics Skill
+# Commerce API Diagnostics Workflow
 
-![Status](https://img.shields.io/badge/status-showcase_ready-2ea44f)
+> Helps support and operations teams move from "why is this order/SKU failing?" to scoped API evidence without unsafe write actions.
+
+![Status](https://img.shields.io/badge/status-product_workflow-2ea44f)
 ![Domain](https://img.shields.io/badge/domain-commerce_operations-0969da)
 ![Stack](https://img.shields.io/badge/stack-python_%7C_commerce_rest_%7C_oauth1-6f42c1)
 
 A read-only operational diagnostics toolkit for commerce REST APIs. It is built for support, operations, and analytics teams that need fast evidence around products, inventory, orders, customers, coupons, carts, and export status.
 
-## Why It Matters
+## Product Impact
 
-Commerce incidents often start with a simple question: "Why can this SKU not be purchased?" or "Was this order exported?" Answering safely requires joining operational context across store views, stock scopes, order attributes, and integration fields. This skill packages those investigations into repeatable commands.
+Commerce incidents often start with a simple question: "Why can this SKU not be purchased?" or "Was this order exported?" Answering safely requires joining operational context across store views, stock scopes, order attributes, and integration fields. This workflow packages those investigations into repeatable commands.
 
 | Business value | Technical value |
 | --- | --- |
@@ -26,7 +28,7 @@ Commerce incidents often start with a simple question: "Why can this SKU not be 
 - Check customer status and coupon validity.
 - Run raw read-only REST calls for advanced troubleshooting.
 
-## Diagnostic Flow
+## Functional Flow
 
 ```mermaid
 flowchart LR
@@ -37,7 +39,7 @@ flowchart LR
     E --> F["Return evidence and caveats"]
 ```
 
-## Repository Structure
+## Code And Installation
 
 ```text
 .
@@ -76,6 +78,6 @@ python3 scripts/magento_call.py GET /V1/store/websites
 
 `commerce REST`  -  `OAuth 1.0a`  -  `commerce operations`  -  `incident diagnostics`  -  `Python CLI design`  -  `API troubleshooting`  -  `read-only production support`
 
-## Security
+## Public Scope
 
-This is a sanitized showcase repository. It contains no base URLs, OAuth credentials, customer data, order data, or proprietary integration values.
+This public version contains no base URLs, OAuth credentials, customer data, order data, or proprietary integration values.
